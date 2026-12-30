@@ -113,7 +113,7 @@
 
   function mount() {
     var path = location.pathname.replace(/\.html$/, '').replace(/\/$/, '');
-    // Keep one clearly disclosed Coupang banner on useful pages. No banners on utility pages.
+    // Keep clearly disclosed Coupang banners on useful pages. No banners on utility pages.
     var contentPage = ['', '/index', '/cost', '/checklist', '/loan', '/guide', '/situation',
       '/gilil', '/safety', '/policy', '/news', '/company', '/free', '/youth-housing'].indexOf(path) !== -1
       || /^\/guide\/.+/.test(path);
@@ -127,9 +127,9 @@
       rail.setAttribute('aria-label', '쿠팡파트너스 광고');
       document.body.appendChild(rail);
       place(rail, B.side, 'cp-rail-item');
-    } else {
-      place(main, w >= 680 ? B.bottom : B.bottomNarrow, 'cp-inline');
     }
+    // Restore the owner's official 600x160 carousel on wide pages and the narrow version on phones.
+    place(main, w >= 680 ? B.bottom : B.bottomNarrow, 'cp-inline');
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
