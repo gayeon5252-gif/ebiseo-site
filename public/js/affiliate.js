@@ -112,32 +112,15 @@
   }
 
   function mount() {
-    var w = window.innerWidth || 0;
-    /* 레일은 자리가 나는 화면에서만 만든다. 숨겨놓고 불러오면 보이지도 않는 광고를 받는다.
-       다만 전체 조회의 16%에만 보이므로(28일 실측 37/233회) 본문 배너가 주력이다. */
-    /* 2026-09-26: 레일은 1,180px부터. 1,600px 기준일 때 데스크톱 방문자 상당수(사장님 화면 1,414px 포함)가 레일을 못 봤다.
-       1,180~1,599px에서는 CSS가 본문을 왼쪽으로 옮겨 자리를 만든다(헤더는 가운데 그대로).
-       레일 안은 CPA 카드(상담 1건 16,000p) 위, 쿠팡 300×300 아래 — 미디어펜 같은 사이드바처럼 세로로 쌓는다. */
-    if (w >= 1180) {
-      var rail = document.createElement('div'); rail.className = 'cp-rail cp-rail-r';
-      if (cpaReady()) rail.appendChild(cpaSlot('rail', false));
-      document.body.appendChild(rail);
-      place(rail, B.side, 'cp-rail-item');
-    }
+    var path = location.pathname.replace(/\.html$/, '').replace(/\/$/, '');
+    // 내용이 없는 화면, 홈, 로그인, 문의, 약관에는 자동 광고를 끼우지 않는다.
+    // 관련 서비스의 명시적인 제휴 슬롯은 그대로 유지한다.
+    if (!/^\/guide\/.+/.test(path)) return;
     var main = document.querySelector('main');
-    if (!main) return;
-    var spec = w >= 680 ? B.bottom : B.bottomNarrow;
-    var box = document.createElement('div');
-    box.className = 'cp-inline';
-    var note = document.createElement('p');
-    note.className = 'cp-notice';
-    note.textContent = NOTICE;
-    box.appendChild(note);
-    if (cpaReady()) {
-      if (!document.querySelector('.cpa-slot:not([data-place="rail"])')) insertMid(main, cpaSlot('article', false));   // 레일은 본문이 아니다
-      main.appendChild(box);            // 쿠팡은 본문 끝
-    } else insertMid(main, box);
-    mountOfficial(box, spec);
+    if (!main || document.querySelector('.cpa-slot, .aff-slot')) return;
+    var w = window.innerWidth || 0;
+    // 한 개의 본문 끝 배너만. 사이드 레일/고정 광고와 무관한 견적 광고는 만들지 않는다.
+    place(main, w >= 680 ? B.bottom : B.bottomNarrow, 'cp-inline');
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
@@ -276,43 +259,4 @@
   else init();
 })();
 
-/* ---------- 가이드 글 모바일 하단 고정 CTA ----------
-   벤치마킹(2026-09-26): 모바일 하단 고정 CTA는 여러 실측에서 전환을 12~31% 올렸다. 이비서 방문의 62%가 모바일이고,
-   가이드 글은 검색으로 들어온 사람이 읽고 그냥 나가는 자리다. 조건을 좁게 둔다 —
-   가이드 글 · 680px 미만 · 본문을 25% 이상 읽은 뒤 · 닫으면 이 세션에선 다시 안 뜸. 탭바 위에 얹는다. */
-(function () {
-  var KEYC = typeof window.resolveCpaKey === 'function' ? window.resolveCpaKey() : 'quote';
-  var c = ((window.EBISEO_CONFIG || {}).CPA || {})[KEYC];
-  if (!c || typeof c.url !== 'string' || !/^https:\/\/\S+$/i.test(c.url.trim())) return;
-  if (!/^\/guide\/.+/.test(location.pathname)) return;
-  if ((window.innerWidth || 0) >= 680) return;
-  var KEY = 'ebiseo_cpa_sticky_closed';
-  try { if (sessionStorage.getItem(KEY) === '1') return; } catch (e) {}
-  var esc = window.escapeHtml || function (s) { return String(s == null ? '' : s); };
-  var shown = false, bar = null;
-
-  function show() {
-    if (shown) return; shown = true;
-    bar = document.createElement('div');
-    bar.className = 'cpa-sticky';
-    bar.innerHTML =
-      '<div class="cpa-sticky-txt"><span class="badge" style="font-size:10px;margin-right:4px">광고</span>' +
-        '<b></b><span class="sub"> · 이비서가 수수료를 지급받습니다</span></div>' +
-      '<a class="btn btn-sm" href="' + esc(c.url.trim()) + '" target="_blank" rel="nofollow sponsored noopener" data-cpa-link>견적 받기</a>' +
-      '<button type="button" class="cpa-sticky-x" aria-label="닫기">×</button>';
-    bar.querySelector('.cpa-sticky-txt b').textContent = typeof c.title === 'string' && c.title.trim() ? c.title.trim() : '견적 받기';
-    document.body.appendChild(bar);
-    bar.querySelector('[data-cpa-link]').addEventListener('click', function () {
-      if (typeof window.track === 'function') window.track('cpa_click', { campaign: KEYC, place: 'sticky' });
-    });
-    bar.querySelector('.cpa-sticky-x').addEventListener('click', function () {
-      bar.remove(); try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
-    });
-    if (typeof window.track === 'function') window.track('cpa_sticky_view', { campaign: KEYC });
-  }
-  function onScroll() {
-    var h = document.documentElement.scrollHeight - window.innerHeight;
-    if (h > 0 && window.scrollY / h >= 0.25) { show(); window.removeEventListener('scroll', onScroll); }
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-})();
+/* 모바일 고정 CTA는 읽기 흐름 및 버튼 접근성 확보를 위해 사용하지 않습니다. */

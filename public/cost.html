@@ -44,14 +44,14 @@
       <p class="sub" style="font-size:13px;margin-bottom:12px">가구원 수로 짐의 양을 추정하는 참고 계산입니다. 주택 형태·평수·방 개수는 현재 금액에 반영되지 않으므로, 실제 견적에는 짐 사진과 목록도 함께 전달하세요.</p>
 
       <div class="grid-2">
-        <div class="field"><label>가구원 수</label>
+        <div class="field"><label for="f-people">가구원 수</label>
           <select id="f-people">
             <option value="1">1인</option><option value="2">2인</option><option value="3">3인</option>
             <option value="4">4인</option><option value="5">5인</option><option value="6">6인 이상</option>
           </select>
         </div>
-        <div class="field"><label>이사 날짜</label><input type="date" id="f-date"></div>
-        <div class="field"><label>이사 방식</label>
+        <div class="field"><label for="f-date">이사 날짜</label><input type="date" id="f-date"></div>
+        <div class="field"><label for="f-method">이사 방식</label>
           <select id="f-method">
             <option value="pack">포장이사 (포장~정리 모두 업체)</option>
             <option value="semi">반포장이사 (잔짐은 직접 포장)</option>
@@ -59,37 +59,37 @@
             <option value="truck">용달이사 (원룸·소형, 차량+기사)</option>
           </select>
         </div>
-        <div class="field"><label>출발지</label><select id="f-from"></select></div>
-        <div class="field"><label>도착지</label><select id="f-to"></select></div>
-        <div class="field" id="samearea-wrap" style="display:none"><label>같은 지역 내 이동 범위</label>
+        <div class="field"><label for="f-from">출발지</label><select id="f-from"></select></div>
+        <div class="field"><label for="f-to">도착지</label><select id="f-to"></select></div>
+        <div class="field" id="samearea-wrap" style="display:none"><label for="f-samearea">같은 지역 내 이동 범위</label>
           <select id="f-samearea">
             <option value="3">같은 동네 (약 3km)</option>
             <option value="10" selected>같은 시·구 안 (약 10km)</option>
             <option value="25">인근 시·구 (약 25km)</option>
           </select>
         </div>
-        <div class="field"><label>이동 거리 (km) <small class="sub">— 자동 거리는 지역 중심점 기준 추정값입니다. 지도에서 확인한 차량 이동 거리로 수정하세요.</small></label><input type="number" id="f-distance" placeholder="출발지·도착지를 선택하세요" min="1"></div>
-        <div class="field"><label>주택 형태</label>
+        <div class="field"><label for="f-distance">이동 거리 (km) <small class="sub">— 자동 거리는 지역 중심점 기준 추정값입니다. 지도에서 확인한 차량 이동 거리로 수정하세요.</small></label><input type="number" id="f-distance" placeholder="출발지·도착지를 선택하세요" min="1"></div>
+        <div class="field"><label for="f-house">주택 형태</label>
           <select id="f-house"><option>아파트</option><option>빌라·다세대</option><option>오피스텔</option><option>단독주택</option><option>원룸·고시원</option></select>
         </div>
-        <div class="field"><label>평수</label><input type="number" id="f-size" placeholder="예: 24" min="1"></div>
-        <div class="field"><label>방 개수</label><input type="number" id="f-rooms" placeholder="예: 3" min="1"></div>
-        <div class="field"><label>출발지 층수</label><input type="number" id="f-floor-from" placeholder="예: 5" min="1"></div>
-        <div class="field"><label>도착지 층수</label><input type="number" id="f-floor-to" placeholder="예: 12" min="1"></div>
-        <div class="field"><label>엘리베이터</label>
+        <div class="field"><label for="f-size">평수</label><input type="number" id="f-size" placeholder="예: 24" min="1"></div>
+        <div class="field"><label for="f-rooms">방 개수</label><input type="number" id="f-rooms" placeholder="예: 3" min="1"></div>
+        <div class="field"><label for="f-floor-from">출발지 층수</label><input type="number" id="f-floor-from" placeholder="예: 5" min="1"></div>
+        <div class="field"><label for="f-floor-to">도착지 층수</label><input type="number" id="f-floor-to" placeholder="예: 12" min="1"></div>
+        <div class="field"><label for="f-elevator">엘리베이터</label>
           <select id="f-elevator"><option value="both">양쪽 모두 있음</option><option value="one">한쪽만 있음</option><option value="none">양쪽 모두 없음</option></select>
         </div>
-        <div class="field"><label>엘리베이터 예약비 (있는 경우)</label><input type="number" id="f-elev-fee" placeholder="예: 100000 (모르면 비워두세요)"></div>
-        <div class="field"><label>사다리차 진입</label>
+        <div class="field"><label for="f-elev-fee">엘리베이터 예약비 (있는 경우)</label><input type="number" id="f-elev-fee" placeholder="예: 100000 (모르면 비워두세요)"></div>
+        <div class="field"><label for="f-ladder">사다리차 진입</label>
           <select id="f-ladder"><option value="yes">가능</option><option value="no">불가(좁은 골목 등)</option><option value="na">불필요</option></select>
         </div>
-        <div class="field"><label>주차 가능 여부</label>
+        <div class="field"><label for="f-parking">주차 가능 여부</label>
           <select id="f-parking"><option value="yes">건물 앞 주차 가능</option><option value="no">불가(공영주차장 등 이용)</option></select>
         </div>
-        <div class="field"><label>트럭→현관 운반 거리</label>
+        <div class="field"><label for="f-carry">트럭→현관 운반 거리</label>
           <select id="f-carry"><option value="short">10m 이내</option><option value="mid">10~30m</option><option value="long">30m 이상(손운반)</option></select>
         </div>
-        <div class="field"><label>보관이사 필요</label>
+        <div class="field"><label for="f-storage">보관이사 필요</label>
           <select id="f-storage"><option value="no">아니오</option><option value="yes">예 (입주일이 안 맞음)</option></select>
         </div>
       </div>
@@ -228,7 +228,7 @@
   <section class="tab-panel" id="panel-supplies" style="display:none">
     <div class="card">
       <div class="card-title"><span data-icon="box"></span><h2>이사 준비물 계산기</h2></div>
-      <div class="field" style="max-width:240px"><label>가구원 수 기준</label>
+      <div class="field" style="max-width:240px"><label for="supply-people">가구원 수 기준</label>
         <select id="supply-people">
           <option value="1">1인</option><option value="2">2인</option><option value="3">3인</option>
           <option value="4">4인</option><option value="5">5인</option><option value="6">6인 이상</option>

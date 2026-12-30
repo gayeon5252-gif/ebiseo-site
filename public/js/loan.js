@@ -29,7 +29,21 @@ document.getElementById('l-marital').addEventListener('change', function () {
 });
 
 /* ---------- 제도 데이터 (참고값 · 기준일 표시) ---------- */
-const ASOF = '2026-09-10 확인 — 청년전용·일반 버팀목은 주택도시기금 공식 안내로 확인, 그 외는 2026년 7월 확인값 · 출처: 기금e든든·주택도시기금·복지로·마이홈포털 (실제 조건은 공식 사이트 확인)';
+const ASOF = '순자산·일부 기금대출 한도·금리 확인: 2026-12-30. 그 외 조건은 이전 참고값이며 실제 신청 전 공식 안내를 확인해야 합니다.';
+const ASSET_NOTICE = 'https://nhuf.molit.go.kr/FP/FP08/FP0804/FP080402.jsp?articleId=1325&mode=S';
+function fundAssetLimit(kind, date = new Date()) {
+  const kst = new Date(date.getTime() + 9 * 3600000).toISOString().slice(0,10);
+  return kind === 'buy' ? (kst >= '2027-01-01' ? 53900 : 51100) : (kst >= '2027-01-01' ? 37400 : 34500);
+}
+function assetKind(p) {
+  // 기금대출만 적용. 보금자리론·공공임대·복지지원은 별도 기준.
+  if (p.link !== LINKS.enhuf) return null;
+  return p.cat === '구입' ? 'buy' : (p.cat === '전세' || p.cat === '월세' ? 'rent' : null);
+}
+function matchesAsset(p,u,date) {
+  const kind = assetKind(p);
+  return !kind || u.assets == null || u.assets <= fundAssetLimit(kind,date);
+}
 const LINKS = {
   enhuf: 'https://enhuf.molit.go.kr',   // 기금e든든
   hf: 'https://www.hf.go.kr',
@@ -46,23 +60,19 @@ const POLICIES = [
     target: '만 19~34세 무주택 세대주(예정자)', cond: '연소득 5,000만원 이하 · 보증금 3억원 이하(수도권)',
     docs: '신분증, 소득증빙, 재직증명, 임대차계약서, 등기부등본', deadline: '상시', link: LINKS.enhuf,
     c: u => u.purpose === 'jeonse' && u.age >= 19 && u.age <= 34 && u.homeless && u.income <= 5000 },
-  { name: '일반 버팀목 전세대출', cat: '전세', rate: '연 2.5~3.1% (소득구간별 · 지방 0.2%p 인하 · 2026-09-10 기금 안내 기준)', limit: '수도권 1.2억 / 그 외 8,000만원', term: '2년 (연장 가능)',
+  { name: '일반 버팀목 전세대출', cat: '전세', rate: '연 2.5~3.5% (소득·보증금 구간별 · 기금 안내 기준)', limit: '수도권 1.2억 / 그 외 8,000만원', term: '2년 (연장 가능)',
     target: '무주택 세대주', cond: '연소득 5,000만원 이하 (신혼 7,500만원)',
     docs: '신분증, 소득증빙, 주민등록등본, 임대차계약서', deadline: '상시', link: LINKS.enhuf,
-    c: u => u.purpose === 'jeonse' && u.homeless && (u.marital === 'married' ? u.income <= 7500 : u.income <= 5000) },
-  { name: '신혼부부 전용 전세자금대출', cat: '전세', rate: '연 1.5~2.7%', limit: '수도권 최대 3억원', term: '2년 (최장 10년)',
+    c: u => u.purpose === 'jeonse' && u.homeless && ((u.marital === 'engaged' || (u.marital === 'married' && u.marriedYears !== null && u.marriedYears <= 7)) ? u.income <= 7500 : u.income <= 5000) },
+  { name: '신혼부부 전용 전세자금대출', cat: '전세', rate: '신청일 기준 기금 금리 확인', limit: '수도권 2.5억 / 그 외 1.6억원', term: '2년 (최장 10년)',
     target: '혼인 7년 이내 또는 3개월 내 결혼 예정', cond: '부부합산 연소득 7,500만원 이하 · 무주택',
     docs: '혼인관계증명서, 소득증빙, 임대차계약서', deadline: '상시', link: LINKS.enhuf,
-    c: u => u.purpose === 'jeonse' && u.homeless && (u.marital === 'engaged' || (u.marital === 'married' && u.marriedYears <= 7)) && u.income <= 7500 },
-  { name: '중소기업 취업청년 전월세보증금대출', cat: '전세', rate: '연 1.5%', limit: '최대 1억원', term: '2년 (최장 10년)',
-    target: '만 19~34세 중소·중견기업 재직자', cond: '연소득 3,500만원 이하 · 보증금 2억원 이하',
-    docs: '재직증명서, 사업자등록증명(회사), 소득증빙', deadline: '상시', link: LINKS.enhuf,
-    c: u => u.purpose === 'jeonse' && u.sme && u.age >= 19 && u.age <= 34 && u.homeless && u.income <= 3500 },
-  { name: '신생아 특례 버팀목 전세대출', cat: '전세', rate: '연 1.1~3.0%', limit: '최대 3억원', term: '2년 (최장 12년)',
+    c: u => u.purpose === 'jeonse' && u.homeless && (u.marital === 'engaged' || (u.marital === 'married' && u.marriedYears !== null && u.marriedYears <= 7)) && u.income <= 7500 },
+  { name: '신생아 특례 버팀목 전세대출', cat: '전세', rate: '신청일 기준 특례금리 확인', limit: '최대 2.4억원 (보증금의 80% 이내)', term: '2년 (연장 가능)',
     target: '대출 신청일 기준 2년 내 출산(입양)한 무주택 가구', cond: '부부합산 연소득 1.3억원 이하',
     docs: '출생증명서, 소득증빙, 임대차계약서', deadline: '상시', link: LINKS.enhuf,
     c: u => u.purpose === 'jeonse' && u.homeless && u.child === 'newborn' && u.income <= 13000 },
-  { name: '청년전용 보증부 월세대출', cat: '월세', rate: '보증금 연 1.3% · 월세 연 1.0%', limit: '보증금 3,500만 + 월세 월 50만', term: '2년',
+  { name: '청년전용 보증부 월세대출', cat: '월세', rate: '보증금 연 1.3% · 월세 20만원까지 0%, 초과분 1.0%', limit: '보증금 4,500만 + 월세 월 50만 (24개월)', term: '25개월',
     target: '만 19~34세 무주택 단독세대주', cond: '연소득 5,000만원 이하 · 보증금 6,500만 이하 주택',
     docs: '신분증, 소득증빙, 임대차계약서', deadline: '상시', link: LINKS.enhuf,
     c: u => u.purpose === 'monthly' && u.age >= 19 && u.age <= 34 && u.homeless && u.income <= 5000 },
@@ -70,19 +80,19 @@ const POLICIES = [
     target: '취업준비생·사회초년생·근로장려금 수급자 등', cond: '연소득 5,000만원 이하 (우대형은 별도)',
     docs: '소득증빙, 임대차계약서', deadline: '상시', link: LINKS.enhuf,
     c: u => u.purpose === 'monthly' && u.income <= 5000 },
-  { name: '디딤돌 구입자금대출', cat: '구입', rate: '연 2.65~3.95%', limit: '최대 2.5억 (신혼·2자녀 4억)', term: '10~30년',
+  { name: '디딤돌 구입자금대출', cat: '구입', rate: '신청일 기준 기금 금리 확인', limit: '일반 2억, 생애최초 2.4억, 신혼·2자녀 3.2억', term: '10~30년',
     target: '무주택 세대주', cond: '연소득 6,000만원 이하 (신혼 8,500만원) · 주택 5억 이하(신혼 6억)',
     docs: '소득증빙, 매매계약서, 등기부등본', deadline: '상시', link: LINKS.enhuf,
-    c: u => u.purpose === 'buy' && u.homeless && (u.marital === 'married' ? u.income <= 8500 : u.income <= 6000) },
-  { name: '신생아 특례 디딤돌 구입대출', cat: '구입', rate: '연 1.6~3.3%', limit: '최대 5억원', term: '10~30년',
+    c: u => u.purpose === 'buy' && u.homeless && ((u.marital === 'engaged' || (u.marital === 'married' && u.marriedYears !== null && u.marriedYears <= 7)) ? u.income <= 8500 : u.income <= 6000) },
+  { name: '신생아 특례 디딤돌 구입대출', cat: '구입', rate: '신청일 기준 특례금리 확인', limit: '최대 4억원', term: '10~30년',
     target: '2년 내 출산(입양) 무주택 가구', cond: '부부합산 연소득 1.3억원 이하 · 주택 9억 이하',
     docs: '출생증명서, 소득증빙, 매매계약서', deadline: '상시', link: LINKS.enhuf,
     c: u => u.purpose === 'buy' && u.homeless && u.child === 'newborn' && u.income <= 13000 },
-  { name: '청년 주택드림 디딤돌 대출', cat: '구입', rate: '연 2.2~3.6% (청약 당첨 시 최저 1%대)', limit: '분양가의 80%', term: '최장 40년',
-    target: '만 20~39세 청년 주택드림 청약통장 가입자', cond: '연소득 7,000만원 이하 (미혼 기준)',
+  { name: '청년 주택드림 디딤돌 대출', cat: '구입', rate: '연 2.4~4.15% (기금 상품 안내)', limit: '미혼 3억 / 신혼 4억 이내 (LTV 등 별도)', term: '최장 40년',
+    target: '청년 주택드림 통장으로 청약에 당첨된 무주택 세대주', cond: '청약 당첨 시 만 39세 이하 · 가입 1년·납입 1천만원 등 별도 요건 · 미혼 연 7천만원 이하, 신혼 부부합산 연 1억원 이하 등',
     docs: '청약통장, 당첨 서류, 소득증빙', deadline: '상시', link: LINKS.enhuf,
-    c: u => u.purpose === 'buy' && u.age >= 20 && u.age <= 39 && u.income <= 7000 },
-  { name: '보금자리론', cat: '구입', rate: '연 3.9~4.3% 수준', limit: '최대 3.6억 (다자녀 4억)', term: '10~50년',
+    c: u => u.purpose === 'buy' && u.homeless && u.age <= 39 && u.income <= (u.marital === 'married' ? 10000 : 7000) },
+  { name: '보금자리론', cat: '구입', rate: '아낌e 2026년 12월 연 5.00~5.30% (우대 전, 최신 공시 확인)', limit: '최대 3.6억 (다자녀 4억)', term: '10~50년',
     target: '무주택 또는 1주택(처분 조건)', cond: '연소득 7,000만원 이하(신혼 8,500) · 주택 6억 이하',
     docs: '소득증빙, 매매계약서', deadline: '상시', link: LINKS.hf,
     c: u => u.purpose === 'buy' && u.income <= 8500 },
@@ -117,11 +127,11 @@ document.getElementById('btn-match').addEventListener('click', function () {
   const u = {
     age: +document.getElementById('l-age').value,
     marital: document.getElementById('l-marital').value,
-    marriedYears: +document.getElementById('l-married-years').value || 0,
+    marriedYears: document.getElementById('l-married-years').value.trim() === '' ? null : Number(document.getElementById('l-married-years').value),
     child: document.getElementById('l-child').value,
     homeless: document.getElementById('l-homeless').value === 'yes',
     income: +document.getElementById('l-income').value,
-    assets: +document.getElementById('l-assets').value || 0,
+    assets: document.getElementById('l-assets').value.trim() === '' ? null : Number(document.getElementById('l-assets').value),
     region: document.getElementById('l-region').value,
     purpose: document.getElementById('l-purpose').value,
     price: +document.getElementById('l-price').value || 0,
@@ -129,7 +139,7 @@ document.getElementById('btn-match').addEventListener('click', function () {
     sme: document.getElementById('l-sme').value === 'yes'
   };
   const err = document.getElementById('l-error');
-  if (!u.age || !u.income) { err.style.display = 'block'; return; }
+  if (!Number.isFinite(u.age) || u.age < 18 || document.getElementById('l-income').value.trim() === '' || !Number.isFinite(u.income) || u.income < 0 || (u.assets !== null && !Number.isFinite(u.assets))) { err.style.display = 'block'; return; }
   err.style.display = 'none';
   store.set('loanInput', u);
 
@@ -142,23 +152,27 @@ document.getElementById('btn-match').addEventListener('click', function () {
 });
 
 function renderMatches(u) {
-  const matched = POLICIES.filter(p => { try { return p.c(u); } catch (e) { return false; } });
+  const candidates = POLICIES.filter(p => { try { return p.c(u); } catch (e) { return false; } });
+  const matched = candidates.filter(p => matchesAsset(p,u));
+  const excluded = candidates.length - matched.length;
+  const assetText = (u.assets == null ? '<div class="notice">순자산을 입력하지 않아 기금대출 자산 기준은 확인되지 않았습니다.</div>' : excluded ? '<div class="notice">입력한 순자산이 기준을 초과하는 기금대출 '+excluded+'개는 후보에서 제외했습니다.</div>' : '') + '<p class="sub" style="margin:8px 0">현재 신규 접수 기준: 전월세 '+fundAssetLimit('rent').toLocaleString('ko-KR')+'만원, 구입 '+fundAssetLimit('buy').toLocaleString('ko-KR')+'만원 이하. <a href="'+ASSET_NOTICE+'" target="_blank" rel="noopener">2027년 기준 변경 공지</a></p>';
   const box = document.getElementById('match-cards');
   document.getElementById('match-result').style.display = 'block';
 
   if (!matched.length) {
-    box.innerHTML = '<div class="card"><div class="state">' + icon('empty') +
+    box.innerHTML = assetText + '<div class="card"><div class="state">' + icon('empty') +
       '<p>입력 조건에 맞는 제도를 찾지 못했어요.<br>소득·목적을 바꿔 다시 진단해 보시거나,<br>마이홈포털 자가진단을 이용해 보세요.</p>' +
       '<a class="btn btn-sm" style="margin-top:10px" href="https://www.myhome.go.kr" target="_blank" rel="noopener">마이홈포털 자가진단</a></div></div>';
     return;
   }
-  box.innerHTML = '<p style="font-size:14px;margin-bottom:10px"><b style="color:var(--primary)">' + matched.length + '개</b> 제도가 조건에 맞을 가능성이 있어요.</p>' +
+  box.innerHTML = assetText + '<p style="font-size:14px;margin-bottom:10px"><b style="color:var(--primary)">' + matched.length + '개</b> 제도를 추가 확인해 보세요. 소득·나이 등 일부 기본 조건만 비교한 결과입니다.</p>' +
     matched.map(p =>
       '<div class="card">' +
       '<div class="section-head" style="margin-bottom:6px"><h3>' + p.name + '</h3><span class="badge badge-blue">' + p.cat + '</span></div>' +
       '<div class="table-wrap"><table style="min-width:0;font-size:13px"><tbody>' +
       '<tr><th style="width:90px">대상</th><td>' + p.target + '</td></tr>' +
       '<tr><th>조건</th><td>' + p.cond + '</td></tr>' +
+      (assetKind(p) ? '<tr><th>순자산</th><td>'+(u.assets == null ? '미확인 — 직접 확인 필요' : '입력값이 신규 접수 기준 이내')+'</td></tr>' : '') +
       '<tr><th>금리</th><td>' + p.rate + '</td></tr>' +
       '<tr><th>한도</th><td>' + p.limit + '</td></tr>' +
       '<tr><th>기간</th><td>' + p.term + '</td></tr>' +
@@ -187,14 +201,14 @@ function calcRepay() {
   const annual = (+document.getElementById('r-rate').value || 0) / 100;
   const years = +document.getElementById('r-years').value || 0;
   const box = document.getElementById('repay-result');
-  if (!P || !annual || !years) {
+  if (!Number.isFinite(P) || P <= 0 || !Number.isFinite(annual) || annual < 0 || !Number.isFinite(years) || years <= 0 || !Number.isInteger(years * 12)) {
     box.innerHTML = '<div class="state">' + icon('empty') + '<p>금액·금리·기간을 모두 입력해 주세요.</p></div>';
     return;
   }
   const n = years * 12, r = annual / 12;
 
   // 원리금균등: 매달 동일 금액
-  const pmtEq = P * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+  const pmtEq = r === 0 ? P / n : P * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
   const intEq = pmtEq * n - P;
   // 원금균등: 원금 고정 + 이자 감소 (첫 달 최대)
   const principalMo = P / n;

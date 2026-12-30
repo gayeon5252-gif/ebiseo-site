@@ -77,22 +77,12 @@
        이비서는 도구가 2,954px(3.5화면) 아래에 처음 나왔다. 6번째 칸은 CPA 링크(광고 표시), 링크가 비면 칸이 사라진다. -->
   <section class="section" id="quick-section" style="margin-top:12px">
     <div class="quick-grid">
-      <a class="quick-tile" href="/cost"><span class="qi">🧮</span><b>비용 계산</b><small>박스·차량·예상비</small></a>
-      <a class="quick-tile" href="/checklist"><span class="qi">✅</span><b>체크리스트</b><small>날짜별 할 일</small></a>
-      <a class="quick-tile" href="/gilil"><span class="qi">📅</span><b>이사 길일</b><small>손 없는 날</small></a>
+      <a class="quick-tile" href="/cost"><span class="qi">🧮</span><b>이사비 계산</b><small>박스·차량·예상비</small></a>
+      <a class="quick-tile" href="/checklist"><span class="qi">✅</span><b>이사 할 일</b><small>날짜별 할 일</small></a>
+      <a class="quick-tile" href="/gilil"><span class="qi">📅</span><b>손 없는 날</b><small>이사 날짜 달력</small></a>
       <a class="quick-tile" href="/loan"><span class="qi">🏦</span><b>대출·지원</b><small>버팀목·디딤돌</small></a>
       <a class="quick-tile" href="/safety"><span class="qi">🛡️</span><b>계약 안전</b><small>전세사기 예방</small></a>
-      <div class="cpa-slot" data-cpa="quote" data-place="home-tile" data-tile="1"></div>
-    </div>
-  </section>
-
-  <!-- ===== 이사 준비에 필요한 제휴 서비스 ===== -->
-  <section class="section" id="home-services-section" aria-labelledby="home-services-title">
-    <div class="section-head"><h2 id="home-services-title">이사 준비에 필요한 서비스</h2></div>
-    <p class="sub" style="font-size:13px;margin:-4px 0 10px">아래는 제휴 광고입니다. 청소나 커튼 설치를 준비할 때 광고주 사이트에서 견적과 상담 조건을 확인하세요.</p>
-    <div class="cpa-options">
-      <div class="cpa-slot" data-cpa="clean" data-place="home-clean" data-featured="1"></div>
-      <div class="cpa-slot" data-cpa="curtain" data-place="home-curtain" data-featured="1"></div>
+      <a class="quick-tile" href="/policy"><span class="qi">🏛️</span><b>정부 지원</b><small>신청 조건 확인</small></a>
     </div>
   </section>
 
@@ -123,11 +113,6 @@
   </section>
 
   <!-- ===== 상황별 가이드 (상단 배치) ===== -->
-  <!-- 이사 견적 CPA — 날짜를 안 넣은 방문자(홈 도착의 대부분)도 본다. 아래 aff-section 카드는 임박 시 추가 노출 -->
-  <section class="section" style="padding-top:0">
-    <div class="cpa-slot" data-cpa="quote" data-place="home-top" data-compact="1"></div>
-  </section>
-
   <section class="section" id="situation-section">
     <div class="section-head">
       <h2 style="display:inline">🔎 상황별 가이드</h2>
@@ -158,6 +143,17 @@
     </a>
   </section>
 
+  <!-- ===== 이사 준비에 필요한 제휴 서비스 ===== -->
+  <section class="section" id="home-services-section" aria-labelledby="home-services-title">
+    <div class="section-head"><h2 id="home-services-title">이사 준비에 필요한 서비스</h2></div>
+    <p class="sub" style="font-size:13px;margin:-4px 0 10px">아래는 제휴 광고입니다. 이사 견적·청소·커튼 설치를 준비할 때 광고주 사이트에서 견적과 상담 조건을 확인하세요.</p>
+    <div class="cpa-options">
+      <div class="cpa-slot" data-cpa="quote" data-place="home-top" data-compact="1"></div>
+      <div class="cpa-slot" data-cpa="clean" data-place="home-clean" data-featured="1"></div>
+      <div class="cpa-slot" data-cpa="curtain" data-place="home-curtain" data-featured="1"></div>
+    </div>
+  </section>
+
   <!-- ===== LH 실시간 공고 (홈 요약 3건) =====
        /youth-housing 위젯의 축약본. 공고를 못 불러오면 이 섹션은 아예 나타나지 않습니다
        (빈 블록이나 '불러오지 못했습니다'를 홈에 남기지 않기 위함). -->
@@ -173,7 +169,6 @@
 
   <!-- 이사 임박 시에만 노출 (home.js가 제어) -->
   <section class="section" id="aff-section" style="display:none">
-    <div class="cpa-slot" data-cpa="quote" data-place="home"></div>
     <div class="aff-slot" data-aff="supplies"></div>
   </section>
 
@@ -209,7 +204,7 @@
   <!-- ===== 바로가기 ===== -->
   <section class="section">
     <div class="section-head"><h2>무엇부터 할까요?</h2></div>
-    <p class="sub" style="font-size:13px;margin:-4px 0 10px">이사 준비에 필요한 도구를 모아뒀습니다. 순서를 모르겠다면 <b>체크리스트</b>부터, 돈이 걱정이면 <b>정부 지원·제도</b>부터 보세요.</p>
+    <p class="sub" style="font-size:13px;margin:-4px 0 10px">이사 준비에 필요한 도구를 모아뒀습니다. 순서를 모르겠다면 <b>이사 할 일</b>부터, 돈이 걱정이면 <b>정부 지원·제도</b>부터 보세요.</p>
     <div class="stat-grid">
       <a class="card" href="/cost" style="text-align:center;padding:16px 8px"><span data-icon="calc" style="color:var(--primary)"></span><div style="font-weight:700;font-size:14px;color:#191F28">이사비용 계산</div><small>박스·차량·비용</small></a>
       <a class="card" href="/checklist" style="text-align:center;padding:16px 8px"><span data-icon="cal" style="color:var(--primary)"></span><div style="font-weight:700;font-size:14px;color:#191F28">체크리스트</div><small>D-60부터 이사 후까지</small></a>
@@ -220,7 +215,7 @@
       <a class="card" href="/policy" style="text-align:center;padding:16px 8px"><span data-icon="loan" style="color:var(--primary)"></span><div style="font-weight:700;font-size:14px;color:#191F28">정부 지원·제도</div><small>몰라서 못 받는 돈</small></a>
       <a class="card" href="/situation" style="text-align:center;padding:16px 8px"><span data-icon="info" style="color:var(--primary)"></span><div style="font-weight:700;font-size:14px;color:#191F28">상황별 가이드</div><small>청년·신혼·어르신 등</small></a>
       <a class="card" href="/company" style="text-align:center;padding:16px 8px"><span data-icon="box" style="color:var(--primary)"></span><div style="font-weight:700;font-size:14px;color:#191F28">업체 고르기</div><small>견적 비교 요령</small></a>
-      <a class="card" href="/guide" style="text-align:center;padding:16px 8px"><span data-icon="book" style="color:var(--primary)"></span><div style="font-weight:700;font-size:14px;color:#191F28">이사 가이드</div><small>글 29편</small></a>
+      <a class="card" href="/guide" style="text-align:center;padding:16px 8px"><span data-icon="book" style="color:var(--primary)"></span><div style="font-weight:700;font-size:14px;color:#191F28">이사 가이드</div><small>글 31편</small></a>
       <a class="card" href="/news" style="text-align:center;padding:16px 8px"><span data-icon="info" style="color:var(--primary)"></span><div style="font-weight:700;font-size:14px;color:#191F28">제도 변경 소식</div><small>언제 무엇이 바뀌나</small></a>
       <a class="card" href="/board" style="text-align:center;padding:16px 8px"><span data-icon="check" style="color:var(--primary)"></span><div style="font-weight:700;font-size:14px;color:#191F28">문의 게시판</div><small>궁금한 점 물어보기</small></a>
     </div>

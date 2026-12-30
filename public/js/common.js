@@ -58,21 +58,21 @@ window.escapeHtml = window.escapeHtml || function (s) {
 /* ---------- 네비게이션 (확장자 없는 클린 URL) ---------- */
 const NAV_MAIN = [ // 모바일 하단 탭 (5개)
   { href: '/',          key: 'home',      label: '홈',       ic: 'home' },
-  { href: '/cost',      key: 'cost',      label: '비용계산',  ic: 'calc' },
-  { href: '/checklist', key: 'checklist', label: '체크리스트', ic: 'check' },
+  { href: '/cost',      key: 'cost',      label: '이사비용',  ic: 'calc' },
+  { href: '/checklist', key: 'checklist', label: '할 일', ic: 'check' },
   { href: '/loan',      key: 'loan',      label: '대출·지원', ic: 'loan' },
-  { href: '/guide',     key: 'guide',     label: '가이드',    ic: 'book' }
+  { href: '/guide',     key: 'guide',     label: '이사정보',    ic: 'book' }
 ];
 const NAV_DESKTOP = [ // 상단 GNB (데스크탑)
   { href: '/',          key: 'home',      label: '홈' },
-  { href: '/cost',      key: 'cost',      label: '비용계산' },
-  { href: '/checklist', key: 'checklist', label: '체크리스트' },
-  { href: '/situation', key: 'situation', label: '상황별' },
+  { href: '/cost',      key: 'cost',      label: '이사비용' },
+  { href: '/checklist', key: 'checklist', label: '이사 할 일' },
+  { href: '/situation', key: 'situation', label: '상황별 안내' },
   { href: '/gilil',     key: 'gilil',     label: '이사 길일' },
-  { href: '/safety',    key: 'safety',    label: '계약안전' },
+  { href: '/safety',    key: 'safety',    label: '계약 안전' },
   { href: '/loan',      key: 'loan',      label: '대출·지원' },
   { href: '/policy',    key: 'policy',    label: '정부지원' },
-  { href: '/guide',     key: 'guide',     label: '가이드' }
+  { href: '/guide',     key: 'guide',     label: '이사 정보' }
 ];
 
 function currentKey() {
