@@ -8,10 +8,38 @@
     <atom:link href="https://isabiseo.com/guide-feed.xml" rel="self" type="application/rss+xml" />
     <!-- Item dc:date comes from sitemap lastmod; it is not a publication timestamp. -->
     <item>
+      <title>사다리차 비용, 층수와 시간에 따라 얼마나 오를까 | 이비서</title>
+      <link>https://isabiseo.com/guide/ladder-truck-cost</link>
+      <guid isPermaLink="true">https://isabiseo.com/guide/ladder-truck-cost</guid>
+      <description>사다리차는 층수와 작업 시간, 진입 여건에 따라 비용이 달라집니다. 견적에서 확인할 항목과 아끼는 방법을 정리했습니다.</description>
+      <dc:date>2026-12-30</dc:date>
+    </item>
+    <item>
       <title>50대·60대 작은 집 이사 준비, 비용과 짐 정리 체크리스트 | 이비서</title>
       <link>https://isabiseo.com/guide/midlife-downsizing-checklist</link>
       <guid isPermaLink="true">https://isabiseo.com/guide/midlife-downsizing-checklist</guid>
       <description>중장년 가구가 작은 집으로 옮길 때 이사비와 월 주거비를 따로 비교하고 초기비용·가구 크기·입주 동선을 확인하는 실용 가이드.</description>
+      <dc:date>2026-12-30</dc:date>
+    </item>
+    <item>
+      <title>입주청소, 맡길까 직접 할까 | 이비서</title>
+      <link>https://isabiseo.com/guide/move-out-cleaning</link>
+      <guid isPermaLink="true">https://isabiseo.com/guide/move-out-cleaning</guid>
+      <description>입주청소 업체와 셀프청소의 비용·시간·품질 차이를 비교하고, 어떤 경우에 어느 쪽이 유리한지 정리했습니다.</description>
+      <dc:date>2026-12-30</dc:date>
+    </item>
+    <item>
+      <title>이사 박스 몇 개나 필요할까? 인원별 준비물 총정리 | 이비서</title>
+      <link>https://isabiseo.com/guide/moving-box-count</link>
+      <guid isPermaLink="true">https://isabiseo.com/guide/moving-box-count</guid>
+      <description>가구원 수별 이사 박스 개수와 완충재·정리 도구, 첫날 생존박스 준비법.</description>
+      <dc:date>2026-12-30</dc:date>
+    </item>
+    <item>
+      <title>보관이사가 필요한 순간과 비용 구조 | 이비서</title>
+      <link>https://isabiseo.com/guide/storage-moving</link>
+      <guid isPermaLink="true">https://isabiseo.com/guide/storage-moving</guid>
+      <description>입주일이 맞지 않을 때 쓰는 보관이사의 절차와 비용 구조, 계약 전 확인할 점을 정리했습니다.</description>
       <dc:date>2026-12-30</dc:date>
     </item>
     <item>
@@ -113,13 +141,6 @@
       <dc:date>2026-08-09</dc:date>
     </item>
     <item>
-      <title>이사 박스 몇 개나 필요할까? 인원별 준비물 총정리 | 이비서</title>
-      <link>https://isabiseo.com/guide/moving-box-count</link>
-      <guid isPermaLink="true">https://isabiseo.com/guide/moving-box-count</guid>
-      <description>가구원 수별 이사 박스 개수와 완충재·정리 도구, 첫날 생존박스 준비법.</description>
-      <dc:date>2026-12-30</dc:date>
-    </item>
-    <item>
       <title>이사비용 아끼는 현실적인 방법 7가지 | 이비서</title>
       <link>https://isabiseo.com/guide/moving-cost-saving</link>
       <guid isPermaLink="true">https://isabiseo.com/guide/moving-cost-saving</guid>
@@ -169,20 +190,6 @@
       <dc:date>2026-08-09</dc:date>
     </item>
     <item>
-      <title>보관이사가 필요한 순간과 비용 구조 | 이비서</title>
-      <link>https://isabiseo.com/guide/storage-moving</link>
-      <guid isPermaLink="true">https://isabiseo.com/guide/storage-moving</guid>
-      <description>입주일이 맞지 않을 때 쓰는 보관이사의 절차와 비용 구조, 계약 전 확인할 점을 정리했습니다.</description>
-      <dc:date>2026-12-30</dc:date>
-    </item>
-    <item>
-      <title>입주청소, 맡길까 직접 할까 | 이비서</title>
-      <link>https://isabiseo.com/guide/move-out-cleaning</link>
-      <guid isPermaLink="true">https://isabiseo.com/guide/move-out-cleaning</guid>
-      <description>입주청소 업체와 셀프청소의 비용·시간·품질 차이를 비교하고, 어떤 경우에 어느 쪽이 유리한지 정리했습니다.</description>
-      <dc:date>2026-12-30</dc:date>
-    </item>
-    <item>
       <title>이사 후 주소변경, 어디까지 해야 할까 | 이비서</title>
       <link>https://isabiseo.com/guide/address-change-list</link>
       <guid isPermaLink="true">https://isabiseo.com/guide/address-change-list</guid>
@@ -202,13 +209,6 @@
       <guid isPermaLink="true">https://isabiseo.com/guide/deposit-return</guid>
       <description>계약이 끝났는데 보증금을 못 받았을 때 가장 먼저 해야 할 임차권등기명령의 조건과 절차를 정리했습니다.</description>
       <dc:date>2026-07-29</dc:date>
-    </item>
-    <item>
-      <title>사다리차 비용, 층수와 시간에 따라 얼마나 오를까 | 이비서</title>
-      <link>https://isabiseo.com/guide/ladder-truck-cost</link>
-      <guid isPermaLink="true">https://isabiseo.com/guide/ladder-truck-cost</guid>
-      <description>사다리차는 층수와 작업 시간, 진입 여건에 따라 비용이 달라집니다. 견적에서 확인할 항목과 아끼는 방법을 정리했습니다.</description>
-      <dc:date>2026-12-30</dc:date>
     </item>
     <item>
       <title>4인 가족 이사비용, 어디서 차이가 날까 | 이비서</title>
