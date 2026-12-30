@@ -113,16 +113,24 @@
 
   function mount() {
     var path = location.pathname.replace(/\.html$/, '').replace(/\/$/, '');
-    // 내용이 없는 화면, 홈, 로그인, 문의, 약관에는 자동 광고를 끼우지 않는다.
-    // 관련 서비스의 명시적인 제휴 슬롯은 그대로 유지한다.
-    if (!/^\/guide\/.+/.test(path)) return;
+    // Keep one clearly disclosed Coupang banner on useful pages. No banners on utility pages.
+    var contentPage = ['', '/index', '/cost', '/checklist', '/loan', '/guide', '/situation',
+      '/gilil', '/safety', '/policy', '/news', '/company', '/free', '/youth-housing'].indexOf(path) !== -1
+      || /^\/guide\/.+/.test(path);
+    if (!contentPage) return;
     var main = document.querySelector('main');
-    if (!main || document.querySelector('.cpa-slot, .aff-slot')) return;
+    if (!main) return;
     var w = window.innerWidth || 0;
-    // 한 개의 본문 끝 배너만. 사이드 레일/고정 광고와 무관한 견적 광고는 만들지 않는다.
-    place(main, w >= 680 ? B.bottom : B.bottomNarrow, 'cp-inline');
+    if (w >= 1180) {
+      var rail = document.createElement('aside');
+      rail.className = 'cp-rail cp-rail-r';
+      rail.setAttribute('aria-label', '쿠팡파트너스 광고');
+      document.body.appendChild(rail);
+      place(rail, B.side, 'cp-rail-item');
+    } else {
+      place(main, w >= 680 ? B.bottom : B.bottomNarrow, 'cp-inline');
+    }
   }
-
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
 })();
