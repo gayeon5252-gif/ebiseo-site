@@ -8,6 +8,13 @@
     <atom:link href="https://isabiseo.com/guide-feed.xml" rel="self" type="application/rss+xml" />
     <!-- Item dc:date comes from sitemap lastmod; it is not a publication timestamp. -->
     <item>
+      <title>청년 월세 지원, 국토부와 서울시 중 나는 어느 쪽? | 이비서</title>
+      <link>https://isabiseo.com/guide/youth-monthly-rent-support</link>
+      <guid isPermaLink="true">https://isabiseo.com/guide/youth-monthly-rent-support</guid>
+      <description>국토교통부 청년월세 지원과 서울시 청년월세지원은 나이·소득·기간·중복 규정이 모두 다릅니다. 두 제도를 나란히 놓고 비교했습니다.</description>
+      <dc:date>2027-01-01</dc:date>
+    </item>
+    <item>
       <title>사다리차 비용, 층수와 시간에 따라 얼마나 오를까 | 이비서</title>
       <link>https://isabiseo.com/guide/ladder-truck-cost</link>
       <guid isPermaLink="true">https://isabiseo.com/guide/ladder-truck-cost</guid>
@@ -103,13 +110,6 @@
       <link>https://isabiseo.com/guide/studio-moving-alone</link>
       <guid isPermaLink="true">https://isabiseo.com/guide/studio-moving-alone</guid>
       <description>도와줄 사람이 없는 이사는 순서가 다릅니다. 짐 규모 판단, 용달과 반포장 선택, 혼자 감당 안 되는 지점, 이사 당일 동선까지 1인가구 기준으로 정리했습니다.</description>
-      <dc:date>2026-08-10</dc:date>
-    </item>
-    <item>
-      <title>청년 월세 지원, 국토부와 서울시 중 나는 어느 쪽? | 이비서</title>
-      <link>https://isabiseo.com/guide/youth-monthly-rent-support</link>
-      <guid isPermaLink="true">https://isabiseo.com/guide/youth-monthly-rent-support</guid>
-      <description>국토교통부 청년월세 지원과 서울시 청년월세지원은 나이·소득·기간·중복 규정이 모두 다릅니다. 두 제도를 나란히 놓고 비교했습니다.</description>
       <dc:date>2026-08-10</dc:date>
     </item>
     <item>
