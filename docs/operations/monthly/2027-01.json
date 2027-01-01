@@ -1,0 +1,29 @@
+{
+  "month": "2027-01",
+  "checkedAt": "2027-01-01T07:00:58.244Z",
+  "status": "healthy",
+  "summary": {
+    "resources": 51,
+    "sitemapUrls": 49,
+    "failures": 0,
+    "warnings": 0,
+    "elapsedMs": 1635
+  },
+  "comparison": {
+    "available": true,
+    "cacheVersion": {
+      "local": "47",
+      "live": "47"
+    },
+    "sitemapCount": {
+      "local": 49,
+      "live": 49
+    },
+    "guideCount": {
+      "local": 32,
+      "live": 32
+    }
+  },
+  "warnings": [],
+  "limits": "HTTP and static HTML checks only; no JavaScript execution or GA4 collection verification."
+}
