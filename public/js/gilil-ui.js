@@ -145,8 +145,7 @@
     html += '</div>';
 
     if (cheapest) {
-      html += '<p style="font-size:14px;margin-top:12px">💡 <b>비용만 놓고 보면 ' + m + '월 ' + cheapest.d + '일</b>이 가장 유리합니다' +
-        (cheapest.r.isSonless ? '' : ' (손 없는 날이 아니라 예약이 덜 몰립니다)') + '.</p>';
+      html += '<p style="font-size:14px;margin-top:12px">💡 <b>' + m + '월 ' + cheapest.d + '일</b>은 예약 수요 점수 기준으로 유리한 후보입니다. 실제 최저가를 보장하지 않으므로 같은 짐·거리·작업 조건으로 견적을 비교하세요.</p>';
     }
     box.innerHTML = html;
   }
